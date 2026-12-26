@@ -1,5 +1,6 @@
 package com.example.eesquilinv.maintenancetracker.fault;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -10,8 +11,12 @@ import java.util.List;
 @RequestMapping("/faults")
 public class FaultController {
 
-    @Autowired
+    final
     FaultRepository faultRepository;
+
+    public FaultController(FaultRepository faultRepository) {
+        this.faultRepository = faultRepository;
+    }
 
     @GetMapping
     public List<Fault> findAll() {
@@ -20,8 +25,8 @@ public class FaultController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Fault create(@RequestBody Fault fault) {
-        return faultRepository.save(fault);
+    public Fault create( @Valid @RequestBody CreateFaultRequest createFaultRequest) {
+        return faultRepository.save(createFaultRequest.toEntity());
     }
 
 
