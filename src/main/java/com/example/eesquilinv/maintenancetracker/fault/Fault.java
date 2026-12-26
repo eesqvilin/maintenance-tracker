@@ -1,9 +1,10 @@
-package fault;
+package com.example.eesquilinv.maintenancetracker.fault;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -16,6 +17,8 @@ public class Fault {
     private Long id;
     private String tailNumber;
     private String description;
+
+    @CreationTimestamp
     private Instant creationDate;
     private LocalDate deferralDueDate;
 
