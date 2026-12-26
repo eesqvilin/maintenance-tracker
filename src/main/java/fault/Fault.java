@@ -15,7 +15,7 @@ public class Fault {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String tailNumber;
-    private String Description;
+    private String description;
     private Instant creationDate;
     private LocalDate deferralDueDate;
 
@@ -25,7 +25,7 @@ public class Fault {
     public Fault(Long id, String tailNumber, String description, Instant creationDate, LocalDate deferralDueDate) {
         this.id = id;
         this.tailNumber = tailNumber;
-        Description = description;
+        this.description = description;
         this.creationDate = creationDate;
         this.deferralDueDate = deferralDueDate;
     }
@@ -47,11 +47,11 @@ public class Fault {
     }
 
     public String getDescription() {
-        return Description;
+        return description;
     }
 
     public void setDescription(String description) {
-        Description = description;
+        this.description = description;
     }
 
     public Instant getCreationDate() {
