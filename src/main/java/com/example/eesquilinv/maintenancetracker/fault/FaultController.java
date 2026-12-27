@@ -11,8 +11,7 @@ import java.util.List;
 @RequestMapping("/faults")
 public class FaultController {
 
-    final
-    FaultRepository faultRepository;
+    private final FaultRepository faultRepository;
 
     public FaultController(FaultRepository faultRepository) {
         this.faultRepository = faultRepository;
